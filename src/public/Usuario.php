@@ -4,15 +4,14 @@ use Firebase\JWT\JWT;
         public function login($usuario, $password): array {
             $db = (new Conexion())->getDb();
         
-            $query = "SELECT id FROM usuario WHERE usuario = :usuario AND password = :password";
+            $query = "SELECT id, password FROM usuario WHERE usuario = :usuario";
             $stmt = $db->prepare($query);
             $stmt->bindParam(':usuario', $usuario);
-            $stmt->bindParam(':password', $password); 
             $stmt->execute();
         
             $result = $stmt->fetch(PDO::FETCH_ASSOC);
         
-            if ($result && isset($result['id'])) {
+            if ($result && password_verify($password, $result['password'])) {
                 $id = $result['id'];
                 $token = $this->nuevoToken($usuario, $id);
         
@@ -40,7 +39,7 @@ use Firebase\JWT\JWT;
         }
         
         public function nuevoToken($usuario, $id): ?string {
-            $clave_secreta = $_ENV['JWT_SECRET'] ?? 'contraseña_default';
+            $clave_secreta = $_ENV['JWT_SECRET'];
         
             date_default_timezone_set('America/Argentina/Buenos_Aires');
             $ahora = time();
@@ -147,9 +146,11 @@ use Firebase\JWT\JWT;
 
             $query = "UPDATE usuario SET nombre = :nombre, password = :password WHERE id = :id";
 
+            $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+
             $stmt = $db->prepare($query);
             $stmt->bindParam(':nombre', $nombre);
-            $stmt->bindParam(':password', $password);
+            $stmt->bindParam(':password', $passwordHash);
             $stmt->bindParam(':id', $usuarioId);
 
             $stmt->execute();
@@ -202,12 +203,13 @@ use Firebase\JWT\JWT;
             }
 
             $query = "INSERT INTO usuario (nombre,usuario, password) VALUES (:nombre, :usuario, :password)";
+            $passwordHash = password_hash($password, PASSWORD_DEFAULT);
 
             $stmt = $db->prepare($query);
 
             $stmt->bindParam(':nombre', $nombre);
             $stmt->bindParam(':usuario', $usuario);
-            $stmt->bindParam(':password', $password);
+            $stmt->bindParam(':password', $passwordHash);
 
             $stmt->execute();
             if($stmt->rowCount() > 0){

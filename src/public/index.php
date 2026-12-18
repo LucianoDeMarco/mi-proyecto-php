@@ -10,6 +10,11 @@ use Psr\Http\Message\ServerRequestInterface as Request;
 use Slim\Factory\AppFactory;
 use Tuupola\Middleware\CorsMiddleware;
 
+// Variables de entorno (src/public/.env). Sin JWT_SECRET la API no arranca.
+$dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
+$dotenv->load();
+$dotenv->required('JWT_SECRET')->notEmpty();
+
 $app = AppFactory::create();
 
 // 1. Middleware de parsing del body (PRIMERO)
@@ -138,8 +143,6 @@ $app->put('/usuarios/{usuario}', function (Request $request, Response $response,
 
 $app->post('/usuario/registro', function (Request $request, Response $response) {
     $data = $request->getParsedBody();
-
-    error_log("Datos recibidos en /usuario/registro: " . json_encode($data));
 
     $nombre = $data['nombre'] ?? '';
     $usuario = $data['usuario'] ?? '';
