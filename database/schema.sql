@@ -1,6 +1,6 @@
 -- Estructura de la base de datos "pokemones" para el Juego de Cartas
 -- Incluye las tablas y los datos de referencia del juego (cartas, atributos y ventajas de tipo).
--- No incluye datos de usuarios, mazos ni partidas (se generan al usar la aplicación).
+-- Incluye también el mazo del servidor. Los usuarios, mazos y partidas reales se generan al usar la aplicación.
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -143,6 +143,15 @@ CREATE TABLE `jugada` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf32 COLLATE=utf32_spanish_ci;
 
 -- --------------------------------------------------------
+-- Mazo del servidor (la API usa siempre el mazo con id 1)
+-- El usuario 'servidor' no puede iniciar sesión: su password no es un hash válido
+-- --------------------------------------------------------
+
+INSERT INTO `usuario` (`id`, `nombre`, `usuario`, `password`) VALUES (1, 'Servidor', 'servidor', '!');
+INSERT INTO `mazo` (`id`, `usuario_id`, `nombre`) VALUES (1, 1, 'Mazo del servidor');
+INSERT INTO `mazo_carta` (`id`, `carta_id`, `mazo_id`) VALUES (1, 1, 1), (2, 2, 1), (3, 4, 1), (4, 5, 1), (5, 26, 1);
+
+-- --------------------------------------------------------
 -- Índices y llaves primarias
 -- --------------------------------------------------------
 
@@ -158,10 +167,10 @@ ALTER TABLE `usuario` ADD PRIMARY KEY (`id`);
 ALTER TABLE `atributo` MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 ALTER TABLE `carta` MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=31;
 ALTER TABLE `jugada` MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
-ALTER TABLE `mazo` MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
-ALTER TABLE `mazo_carta` MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
+ALTER TABLE `mazo` MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+ALTER TABLE `mazo_carta` MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 ALTER TABLE `partida` MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
-ALTER TABLE `usuario` MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
+ALTER TABLE `usuario` MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 -- --------------------------------------------------------
 -- Llaves foráneas

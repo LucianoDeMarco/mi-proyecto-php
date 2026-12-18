@@ -1,7 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import NavBarComponent from './components/General/NavBarComponent';
 import Home from './components/General/Home';
-import Mazos from './components/mazos/Mazos';
+import Mazos from './components/Mazos/Mazos';
 import FooterComponent from './components/General/FooterComponent';
 import TestConnection from './components/Test/testConnection';
 import HeaderComponent from './components/General/HeaderComponent';
@@ -10,8 +10,8 @@ import Register from "./components/auth/Register.jsx";
 import Login from "./components/auth/Login.jsx";
 import Logout from "./components/auth/Logout.jsx";
 import EditUser from './components/auth/EditUser.jsx';
-import AccionesMazos from './components/mazos/AccionesMazos.jsx';
-import JugarPartida from './components/partida/JugarPartida.jsx';
+import AccionesMazos from './components/Mazos/AccionesMazos.jsx';
+import JugarPartida from './components/Partida/jugarPartida.jsx';
 
 
 export default function App() {
